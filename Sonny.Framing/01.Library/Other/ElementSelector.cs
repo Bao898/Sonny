@@ -1,5 +1,7 @@
 ﻿// Licensed to the.NET Foundation under one or more agreements.
 // The.NET Foundation licenses this file to you under the MIT license.
+
+using System.Windows;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using Autodesk.Revit.UI.Selection;
@@ -20,15 +22,12 @@ public static class ElementSelector
         List<ElementId> currentSelectionIds, double outLineScale = 1.2)
     {
         FilteredElementCollector collector = null;
-        if (isCurrentView)
-        {
-            collector = new FilteredElementCollector(doc,doc.ActiveView.Id).WhereElementIsNotElementType();
+        if (isCurrentView) {
+            collector = new FilteredElementCollector(doc, doc.ActiveView.Id).WhereElementIsNotElementType();
         }
-        else if(isCurrentSelection)
-        {
-            if (currentSelectionIds.Any())
-            {
-                collector = new FilteredElementCollector(doc,currentSelectionIds).WhereElementIsNotElementType();
+        else if (isCurrentSelection) {
+            if (currentSelectionIds.Any()) {
+                collector = new FilteredElementCollector(doc, currentSelectionIds).WhereElementIsNotElementType();
             }
 
             else {
@@ -45,30 +44,29 @@ public static class ElementSelector
         Outline outLine = new Outline(box.Min, box.Max);
         outLine.Scale(outLineScale);
         BoundingBoxIntersectsFilter boundingBoxIntersectsFilter = new BoundingBoxIntersectsFilter(outLine);
-        List<ElementFilter> elementFilters = new List<ElementFilter>(){boundingBoxIntersectsFilter, elementCategoryFilter};
+        List<ElementFilter> elementFilters =
+            new List<ElementFilter>() { boundingBoxIntersectsFilter, elementCategoryFilter };
 
         LogicalAndFilter logicalAndFilter = new LogicalAndFilter(elementFilters);
 
-        return collector.WherePasses(logicalAndFilter).Excluding(new List<ElementId>{element.Id}).ToList();
+        return collector.WherePasses(logicalAndFilter).Excluding(new List<ElementId> { element.Id }).ToList();
     }
 
     public static List<Element> GetElement(UIDocument uiDoc, List<BuiltInCategory> builtInCategories,
         bool isCurrentView, bool isCurrentSelection, List<ElementId> currentSelectionIds)
     {
         FilteredElementCollector collector = null;
-        if (isCurrentView)
-        {
-            collector = new FilteredElementCollector(uiDoc.Document ,uiDoc.Document.ActiveView.Id).WhereElementIsNotElementType();
+        if (isCurrentView) {
+            collector = new FilteredElementCollector(uiDoc.Document, uiDoc.Document.ActiveView.Id)
+                .WhereElementIsNotElementType();
         }
-        else if(isCurrentSelection)
-        {
-            if (currentSelectionIds.Any())
-            {
-                collector = new FilteredElementCollector(uiDoc.Document,currentSelectionIds).WhereElementIsNotElementType();
+        else if (isCurrentSelection) {
+            if (currentSelectionIds.Any()) {
+                collector = new FilteredElementCollector(uiDoc.Document, currentSelectionIds)
+                    .WhereElementIsNotElementType();
             }
 
-            else
-            {
+            else {
                 return new List<Element>();
             }
         }
@@ -90,20 +88,18 @@ public static class ElementSelector
     {
         List<Element> elementList = new List<Element>();
         HashSet<ElementId> elementIds = new HashSet<ElementId>(uiDoc.Selection.GetElementIds());
-        foreach (ElementId elId in elementIds)
-        {
+        foreach (ElementId elId in elementIds) {
             Element element = uiDoc.Document.GetElement(elId);
-            if (selectionFilter == null)
-            {
+            if (selectionFilter == null) {
                 elementList.Add(element);
                 continue;
             }
 
-            if (selectionFilter.AllowElement(element))
-            {
+            if (selectionFilter.AllowElement(element)) {
                 elementList.Add(element);
             }
         }
+
         return elementList;
     }
 
@@ -131,14 +127,16 @@ public static class ElementSelector
                 element = elementList[0];
             }
             else {
-                reference = selectionFilter == null ? uiDoc.Selection.PickObject(ObjectType.Element, statusPromt)
-                                                    : uiDoc.Selection.PickObject(ObjectType.Element, selectionFilter, statusPromt);
+                reference = selectionFilter == null
+                    ? uiDoc.Selection.PickObject(ObjectType.Element, statusPromt)
+                    : uiDoc.Selection.PickObject(ObjectType.Element, selectionFilter, statusPromt);
                 element = uiDoc.Document.GetElement(reference);
             }
         }
         catch (Exception ex) {
             throw new Exception(ex.Message);
         }
+
         return element;
     }
 
@@ -155,54 +153,54 @@ public static class ElementSelector
         string statusPromt = null, bool useAlreadySelectedElements = true)
     {
         List<Element> elementList = new List<Element>();
-        if (uiDoc.ActiveView is ViewSchedule)
-        {
-            List<Element> allEles = new FilteredElementCollector(uiDoc.Document,uiDoc.ActiveView.Id).ToElements().ToList();
+        if (uiDoc.ActiveView is ViewSchedule) {
+            List<Element> allEles = new FilteredElementCollector(uiDoc.Document, uiDoc.ActiveView.Id).ToElements()
+                .ToList();
 
-            if (selectionFilter == null)
-            {
+            if (selectionFilter == null) {
                 return allEles;
 
             }
+
             return allEles.Where(e => selectionFilter.AllowElement(e)).ToList();
         }
 
-        if (useAlreadySelectedElements) { elementList = GetAlreadySelectedElements(uiDoc, selectionFilter); }
+        if (useAlreadySelectedElements) {
+            elementList = GetAlreadySelectedElements(uiDoc, selectionFilter);
+        }
 
-        if (elementList.Count == 0)
-        {
-            if (selectionFilter == null)
-            {
+        if (elementList.Count == 0) {
+            if (selectionFilter == null) {
                 foreach (Reference refe in uiDoc.Selection.PickObjects(ObjectType.Element,
-                             statusPromt ?? string.Empty))
-                {
+                             statusPromt ?? string.Empty)) {
                     elementList.Add(uiDoc.Document.GetElement(refe));
                 }
             }
-            else
-            {
+            else {
                 foreach (Reference refe in uiDoc.Selection.PickObjects(ObjectType.Element, selectionFilter,
-                             statusPromt ?? String.Empty))
-                {
+                             statusPromt ?? String.Empty)) {
                     elementList.Add(uiDoc.Document.GetElement(refe));
                 }
             }
         }
+
         return elementList;
     }
 
     public static Element PickObject(UIDocument uiDoc, BuiltInCategory builtInCategory, string statusPromt = null)
     {
-        return PickObject(uiDoc, new CategorySelectionFilter(Category.GetCategory(uiDoc.Document, builtInCategory)), statusPromt);
+        return PickObject(uiDoc, new CategorySelectionFilter(Category.GetCategory(uiDoc.Document, builtInCategory)),
+            statusPromt);
     }
 
-    public static List<Element> PickObjects(UIDocument uiDoc, List<BuiltInCategory> builtInCategory, string statusPromt = null)
+    public static List<Element> PickObjects(UIDocument uiDoc, List<BuiltInCategory> builtInCategory,
+        string statusPromt = null)
     {
         List<Category> categoriesFilter = new List<Category>();
-        foreach (var builtInCate in builtInCategory)
-        {
-            categoriesFilter.Add(Category.GetCategory(uiDoc.Document,builtInCate));
+        foreach (var builtInCate in builtInCategory) {
+            categoriesFilter.Add(Category.GetCategory(uiDoc.Document, builtInCate));
         }
+
         return PickObjects(uiDoc, new CategorySelectionFilter(categoriesFilter), statusPromt);
     }
 
@@ -219,10 +217,63 @@ public static class ElementSelector
     public static List<Element> PickObjects(UIDocument uiDoc, List<Type> types, string statusPromt = null)
     {
         List<Type> listType = new List<Type>();
-        foreach (var type in types)
-        {
+        foreach (var type in types) {
             listType.Add(type);
         }
+
         return PickObjects(uiDoc, new ClassSelectionFilter(listType), statusPromt);
+    }
+
+    /// <summary>
+    /// Lấy về tất cả Element có Boundingbox đụng Boundingbox của checkElement
+    /// </summary>
+    /// <param name="checkElement">checkElement</param>
+    /// <param name="doc">doc</param>
+    /// <param name="isCurrentView">isCurrentView</param>
+    /// <param name="isCurrentSelection">isCurrentSelection</param>
+    /// <param name="currentSelectionIds">currentSelectionIds</param>
+    /// <returns></returns>
+    public static IEnumerable<Element> GetElementsBoundingBoxIntersect(this Element checkElement,
+        Document doc, bool isCurrentView, bool isCurrentSelection = false, List<ElementId> currentSelectionIds = null)
+    {
+        FilteredElementCollector collector = null;
+        if (isCurrentView) {
+            collector = new FilteredElementCollector(doc, doc.ActiveView.Id);
+        }
+        else if (isCurrentSelection) {
+            if (currentSelectionIds != null) {
+                if (currentSelectionIds.Any()) {
+                    collector = new FilteredElementCollector(doc, currentSelectionIds);
+                }
+                else {
+                    System.Windows.MessageBox.Show("No element be selected.",
+                        SonnyBIMConstraint.MessageBoxCaption, MessageBoxButton.OK, MessageBoxImage.Error);
+                    return null;
+                }
+            }
+        }
+        else {
+            // IsCurrentModel = true
+            collector = new FilteredElementCollector(doc);
+        }
+
+        LogicalOrFilter orFilter = new LogicalOrFilter(DocumentUtils.GetAllElementCategoryFilter());
+        BoundingBoxXYZ box = checkElement.get_BoundingBox(checkElement.Document.ActiveView);
+        Outline outline = new Outline(box.Min, box.Max);
+        XYZ midPoint = new XYZ(outline.MinimumPoint.X - SonnyBIMUnitUtils.MmToFeet(5),
+            outline.MinimumPoint.Y - SonnyBIMUnitUtils.MmToFeet(5), outline.MinimumPoint.Z);
+        XYZ maxPoint = new XYZ(outline.MaximumPoint.X + SonnyBIMUnitUtils.MmToFeet(5),
+            outline.MaximumPoint.Y + SonnyBIMUnitUtils.MmToFeet(5), outline.MaximumPoint.Z);
+
+        outline = new Outline(midPoint, maxPoint);
+        BoundingBoxIntersectsFilter bbFilter = new BoundingBoxIntersectsFilter(outline);
+
+        List<ElementFilter> elementFilters = new List<ElementFilter>() { orFilter, bbFilter };
+
+        LogicalAndFilter logicalAndFilter = new LogicalAndFilter(elementFilters);
+
+        return collector.WherePasses(logicalAndFilter)
+            .WhereElementIsNotElementType()
+            .Excluding(new List<ElementId> { checkElement.Id });
     }
 }

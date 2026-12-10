@@ -60,29 +60,36 @@ public class Application : ExternalApplication
                 .SetImage("/Sonny.Framing;component/Resources/Icons/BeamIcon16.png")
                 .SetLargeImage("/Sonny.Framing;component/Resources/Icons/BeamIcon32.png");
             panel.AddPushButton<WallFromCadCmd>("Wall From Cad")
-                .SetImage("/Sonny.Framing;component/Resources/Icons/RibbonIcon16.png")
-                .SetLargeImage("/Sonny.Framing;component/Resources/Icons/RibbonIcon32.png");
+                .SetImage("/Sonny.Framing;component/Resources/Icons/WallIcon16.png")
+                .SetLargeImage("/Sonny.Framing;component/Resources/Icons/WallIcon32.png");
             panel.AddPushButton<FloorFromCadCmd>("Floor From Cad")
-                .SetImage("/Sonny.Framing;component/Resources/Icons/RibbonIcon16.png")
-                .SetLargeImage("/Sonny.Framing;component/Resources/Icons/RibbonIcon32.png");
+                .SetImage("/Sonny.Framing;component/Resources/Icons/FloorIcon16.png")
+                .SetLargeImage("/Sonny.Framing;component/Resources/Icons/FloorIcon32.png");
             panel.AddPushButton<FoundationFromCadCmd>("Foundation From Cad")
-                .SetImage("/Sonny.Framing;component/Resources/Icons/RibbonIcon16.png")
-                .SetLargeImage("/Sonny.Framing;component/Resources/Icons/RibbonIcon32.png");
+                .SetImage("/Sonny.Framing;component/Resources/Icons/FoundationIcon16.png")
+                .SetLargeImage("/Sonny.Framing;component/Resources/Icons/FoundationIcon32.png");
             panel.AddPushButton<PileFromCadCmd>("Pile From Cad")
-                .SetImage("/Sonny.Framing;component/Resources/Icons/RibbonIcon16.png")
-                .SetLargeImage("/Sonny.Framing;component/Resources/Icons/RibbonIcon32.png");
+                .SetImage("/Sonny.Framing;component/Resources/Icons/PileIcon16.png")
+                .SetLargeImage("/Sonny.Framing;component/Resources/Icons/PileIcon32.png");
 
             panel.AddPushButton<PileCoordinateCmd>("Pile Coordinates")
-                .SetImage("/Sonny.Framing;component/Resources/Icons/RibbonIcon16.png")
-                .SetLargeImage("/Sonny.Framing;component/Resources/Icons/RibbonIcon32.png");
+                .SetImage("/Sonny.Framing;component/Resources/Icons/PileCoordIcon16.png")
+                .SetLargeImage("/Sonny.Framing;component/Resources/Icons/PileCoordIcon32.png");
 
             panel.AddPushButton<AutoJoinCmd>("Auto Join")
-                .SetImage("/Sonny.Framing;component/Resources/Icons/RibbonIcon16.png")
-                .SetLargeImage("/Sonny.Framing;component/Resources/Icons/RibbonIcon32.png");
+                .SetImage("/Sonny.Framing;component/Resources/Icons/AutoJoinIcon16.png")
+                .SetLargeImage("/Sonny.Framing;component/Resources/Icons/AutoJoinIcon32.png")
+                .SetToolTip("Automatically join multiple structural elements according to user-defined priority order");
+
+            panel.AddPushButton<FormworkAreaCmd>("Create Formwork Area")
+                .SetImage("/Sonny.Framing;component/Resources/Icons/FormworkIcon16.png")
+                .SetLargeImage("/Sonny.Framing;component/Resources/Icons/FormworkIcon32.png")
+                .SetToolTip("Calculate formwork area and create 3D formwork visualization shapes");
+
 
             panel.AddPushButton<AdjustStrBeamCmd>("Adjust Structural Beam")
-                .SetImage("/Sonny.Framing;component/Resources/Icons/RibbonIcon16.png")
-                .SetLargeImage("/Sonny.Framing;component/Resources/Icons/RibbonIcon32.png");
+                .SetImage("/Sonny.Framing;component/Resources/Icons/AdjustBeamIcon16.png")
+                .SetLargeImage("/Sonny.Framing;component/Resources/Icons/AdjustBeamIcon32.png");
 
     }
 

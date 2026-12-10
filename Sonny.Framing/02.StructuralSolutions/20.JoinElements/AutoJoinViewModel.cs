@@ -17,6 +17,9 @@ namespace SonnyBIM
         private ObservableCollection<AutoJoinRules> allRules = new ObservableCollection<AutoJoinRules>();
         private bool _isEnabledScope = true;
 
+        private bool _isCutSeletedElements;
+        private bool _isCutOtherElements;
+
         #endregion
 
         #region public property
@@ -63,7 +66,53 @@ namespace SonnyBIM
                 OnPropertyChanged();
             }
         }
+        [Obfuscation]
+        public bool IsUnjoin { get; set; }
+        [Obfuscation]
+        public bool IsAcceptWarning { get; set; }
 
+        /// <summary>
+        /// Cắt các element đang được chọn bởi những elements khác có trên view
+        /// </summary>
+        [Obfuscation]
+        public bool IsCutSeletedElements
+        {
+            get => _isCutSeletedElements;
+            set
+            {
+                _isCutSeletedElements = value;
+                if (value) {
+                    IsCutOtherElements = !value;
+                }
+                IsEnabledScope = !value;
+                OnPropertyChanged("IsCutOtherElements");
+                OnPropertyChanged("IsEnabledScope");
+            }
+        }
+
+        /// <summary>
+        /// Cắt các element khác bởi những element đang được chọn
+        /// </summary>
+        [Obfuscation]
+        public bool IsCutOtherElements
+        {
+            get => _isCutOtherElements;
+            set
+            {
+                _isCutOtherElements = value;
+                if (value) {
+                    IsCutSeletedElements = !value;
+                }
+                IsEnabledScope = !value;
+                OnPropertyChanged("IsCutSeletedElements");
+                OnPropertyChanged("IsEnabledScope");
+            }
+        }
+
+        [Obfuscation]
+        public string CutSelectedElementsCaption { get; set; }
+        [Obfuscation]
+        public string CutOtherElementsCaption { get; set; }
 
         #endregion
 
@@ -153,6 +202,15 @@ namespace SonnyBIM
             TitleCaption = BindingUtils.ChangeLanguage(_languageCode,
                 "Auto Join Rules",
                 "Auto Join Rules");
+
+            CutSelectedElementsCaption = BindingUtils.ChangeLanguage(_languageCode,
+                "Cắt các đối tượng được chọn",
+                "Cut Selected Elements");
+            CutOtherElementsCaption = BindingUtils.ChangeLanguage(_languageCode,
+                "Cắt các đối tượng khác",
+                "Cut Other Elements");
+
+
 
             #endregion ChangeLanguage
 

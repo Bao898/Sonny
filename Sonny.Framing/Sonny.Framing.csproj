@@ -77,6 +77,38 @@
         <Resource Include="Resources\Icons\BeamIcon16.png" />
         <None Remove="Resources\Icons\BeamIcon32.png" />
         <Resource Include="Resources\Icons\BeamIcon32.png" />
+        <None Remove="Resources\Icons\WallIcon16.png" />
+        <Resource Include="Resources\Icons\WallIcon16.png" />
+        <None Remove="Resources\Icons\WallIcon32.png" />
+        <Resource Include="Resources\Icons\WallIcon32.png" />
+        <None Remove="Resources\Icons\FloorIcon16.png" />
+        <Resource Include="Resources\Icons\FloorIcon16.png" />
+        <None Remove="Resources\Icons\FloorIcon32.png" />
+        <Resource Include="Resources\Icons\FloorIcon32.png" />
+        <None Remove="Resources\Icons\FoundationIcon16.png" />
+        <Resource Include="Resources\Icons\FoundationIcon16.png" />
+        <None Remove="Resources\Icons\FoundationIcon32.png" />
+        <Resource Include="Resources\Icons\FoundationIcon32.png" />
+        <None Remove="Resources\Icons\PileIcon16.png" />
+        <Resource Include="Resources\Icons\PileIcon16.png" />
+        <None Remove="Resources\Icons\PileIcon32.png" />
+        <Resource Include="Resources\Icons\PileIcon32.png" />
+        <None Remove="Resources\Icons\PileCoordIcon16.png" />
+        <Resource Include="Resources\Icons\PileCoordIcon16.png" />
+        <None Remove="Resources\Icons\PileCoordIcon32.png" />
+        <Resource Include="Resources\Icons\PileCoordIcon32.png" />
+        <None Remove="Resources\Icons\AutoJoinIcon16.png" />
+        <Resource Include="Resources\Icons\AutoJoinIcon16.png" />
+        <None Remove="Resources\Icons\AutoJoinIcon32.png" />
+        <Resource Include="Resources\Icons\AutoJoinIcon32.png" />
+        <None Remove="Resources\Icons\FormworkIcon16.png" />
+        <Resource Include="Resources\Icons\FormworkIcon16.png" />
+        <None Remove="Resources\Icons\FormworkIcon32.png" />
+        <Resource Include="Resources\Icons\FormworkIcon32.png" />
+        <None Remove="Resources\Icons\AdjustBeamIcon16.png" />
+        <Resource Include="Resources\Icons\AdjustBeamIcon16.png" />
+        <None Remove="Resources\Icons\AdjustBeamIcon32.png" />
+        <Resource Include="Resources\Icons\AdjustBeamIcon32.png" />
     </ItemGroup>
 
     <ItemGroup>

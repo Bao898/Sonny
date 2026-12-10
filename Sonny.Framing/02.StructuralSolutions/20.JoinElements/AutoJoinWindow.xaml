@@ -17,110 +17,134 @@
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <!-- <ResourceDictionary Source="/SonnyBIMResources;component/WPFResource/SonnyBIMResource.xaml" /> -->
-                <!--<ResourceDictionary Source="/SonnyBIM;component/02.Resources/Languages/OnlineLicense/UserLicenseWindow.vi.xaml" />-->
+                <materialDesign:BundledTheme BaseTheme="Light"
+                                             PrimaryColor="Brown"
+                                             SecondaryColor="LightBlue" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Light.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Button.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Window.Resources>
 
     <!-- Main Content -->
     <Grid x:Name="MainGrid">
-        <Grid Margin="10">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="Auto"/>
-            </Grid.RowDefinitions>
 
-            <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
-                <StackPanel Margin="0,0,5,0">
+        <DockPanel Margin="10" LastChildFill="True">
 
-                    <!-- GROUP 2: JOIN RULES -->
-                    <!-- Rules DataGrid -->
-                    <DataGrid Grid.Row="1"
-                              ItemsSource="{Binding AllRules}"
-                              Sonnybim:CustomDataGrid.SelectedItems="{Binding SelectedRules, Mode=TwoWay}"
-                              MinHeight="320"
-                              IsEnabled="{Binding IsEnabledScope}"
-                              AutoGenerateColumns="False"
-                              CanUserAddRows="False"
-                              GridLinesVisibility="All"
-                              HeadersVisibility="Column">
-
-                        <DataGrid.ContextMenu>
-                            <ContextMenu>
-                                <MenuItem Header="New Rule"
-                                          Click="NewRule_Click"
-                                          Icon="{materialDesign:PackIcon Kind=NewBox}"/>
-                                <MenuItem Header="Delete selected Rules"
-                                          Click="DeleteRules_Click"
-                                          Icon="{materialDesign:PackIcon Kind=BeakerRemove}"/>
-                            </ContextMenu>
-                        </DataGrid.ContextMenu>
-
-
-                        <DataGrid.Columns>
-                            <!-- Cột 1: Priority Category -->
-                            <DataGridTemplateColumn Header="Priority Category" Width="*">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <ComboBox
-                                            ItemsSource="{Binding DataContext.AllCategoryPriority,
-                                              RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                            SelectedItem="{Binding PriorityCategory,
-                                              UpdateSourceTrigger=PropertyChanged}"
-                                            IsEditable="False"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </DataGridTemplateColumn>
-
-                            <!-- Cột 2: Join With Category -->
-                            <DataGridTemplateColumn Header="Join With Category" Width="*">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <ComboBox
-                                            ItemsSource="{Binding DataContext.AllCutCategory,
-                                              RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                            SelectedItem="{Binding JoinWithCategory,
-                                              UpdateSourceTrigger=PropertyChanged}"
-                                            IsEditable="False"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </DataGridTemplateColumn>
-
-                            <!-- Cột 3: Reverse -->
-                            <DataGridTemplateColumn Header="Reverse" Width="80">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <CheckBox
-                                            IsChecked="{Binding IsReverse,
-                                            UpdateSourceTrigger=PropertyChanged}"
-                                            HorizontalAlignment="Center"
-                                            VerticalAlignment="Center"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </DataGridTemplateColumn>
-
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </StackPanel>
-            </ScrollViewer>
-
-            <!-- Footer Buttons (giống Sonny) -->
-            <StackPanel Grid.Row="1"
+            <!-- 1. Dưới cùng: OK (khai báo TRƯỚC = sát đáy window) -->
+            <StackPanel DockPanel.Dock="Bottom"
                         Orientation="Horizontal"
                         HorizontalAlignment="Right"
-                        Margin="0,15,0,0">
-                <Button Content="{Binding OkCap}"
-                        Width="100" Height="30"
-                        Click="btnOk_Click"
-                        Margin="0,0,10,0"/>
-                <Button Content="{Binding CancelCap}"
-                        Width="100" Height="30"
-                        Click="btnCancel_Click"
-                        Margin="0,0,10,0"/>
-
+                        Margin="0,2,4,2">
+                <Button Width="100"
+                        Height="30"
+                        Content="{Binding OkCap}"
+                        Click="btnOk_Click" />
             </StackPanel>
-        </Grid>
+
+            <!-- 2. Ngay trên OK: checkbox -->
+            <Grid DockPanel.Dock="Bottom" Margin="4,10,4,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0"
+                            Orientation="Horizontal"
+                            Margin="4,10,4,30">
+                    <CheckBox Content="UnJoin"
+                              IsChecked="{Binding IsUnjoin}"
+                              Margin="0,0,16,0" />
+                    <CheckBox Content="{Binding CutSelectedElementsCaption}"
+                              IsChecked="{Binding IsCutSeletedElements}"
+                              Margin="0,0,16,0" />
+                    <CheckBox Content="{Binding CutOtherElementsCaption}"
+                              IsChecked="{Binding IsCutOtherElements}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                    <Button Style="{StaticResource MaterialDesignIconButton}"
+                        materialDesign:RippleAssist.IsDisabled="True"
+                        Click="DeleteRules_Click">
+                        <materialDesign:PackIcon Kind="BeakerRemove" Width="30" Height="30"/>
+                    </Button>
+                    <Button Style="{StaticResource MaterialDesignIconButton}"
+                            materialDesign:RippleAssist.IsDisabled="True"
+                            Click="NewRule_Click">
+                        <materialDesign:PackIcon Kind="NewBox" Width="30" Height="30"/>
+                    </Button>
+
+                </StackPanel>
+
+            </Grid>
+
+
+            <!-- 3. Trên cùng: DataGrid (LastChildFill = chiếm phần còn lại phía trên) -->
+            <DataGrid DockPanel.Dock="Top"
+                      VerticalAlignment="Top"
+                      ItemsSource="{Binding AllRules}"
+                      Sonnybim:CustomDataGrid.SelectedItems="{Binding SelectedRules, Mode=TwoWay}"
+                      MinHeight="300"
+                      MaxHeight="400"
+                      IsEnabled="{Binding IsEnabledScope}"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      GridLinesVisibility="All"
+                      HeadersVisibility="Column">
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="New Rule"
+                                  Click="NewRule_Click"
+                                  Icon="{materialDesign:PackIcon Kind=NewBox}" />
+                        <MenuItem Header="Delete selected Rules"
+                                  Click="DeleteRules_Click"
+                                  Icon="{materialDesign:PackIcon Kind=BeakerRemove}" />
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="Priority Category" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ComboBox
+                                    ItemsSource="{Binding DataContext.AllCategoryPriority,
+                                    RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                    SelectedItem="{Binding PriorityCategory,
+                                    UpdateSourceTrigger=PropertyChanged}"
+                                    IsEditable="False" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Join With Category" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ComboBox
+                                    ItemsSource="{Binding DataContext.AllCutCategory,
+                                    RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                    SelectedItem="{Binding JoinWithCategory,
+                                    UpdateSourceTrigger=PropertyChanged}"
+                                    IsEditable="False" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Reverse" Width="80">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox
+                                    IsChecked="{Binding IsReverse,
+                                    UpdateSourceTrigger=PropertyChanged}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+
+        </DockPanel>
+
+
+
+
     </Grid>
 </Window>
-

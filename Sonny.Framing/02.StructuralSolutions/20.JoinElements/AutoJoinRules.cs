@@ -78,6 +78,18 @@ namespace SonnyBIM
                 case AllJoinCategory.Beam:
                     PriorityCategoryId = AllJoinCategory.BeamCategoryId;
                     break;
+                case AllJoinCategory.StructuralColumn:
+                    PriorityCategoryId = AllJoinCategory.StructuralColumnCategoryId;
+                    break;
+                case AllJoinCategory.StructuralWall:
+                    PriorityCategoryId = AllJoinCategory.StructuralWallCategoryId;
+                    break;
+                case AllJoinCategory.StructuralFloor:
+                    PriorityCategoryId = AllJoinCategory.StructuralFloorCategoryId;
+                    break;
+                case AllJoinCategory.StructuralFoundation:
+                    PriorityCategoryId = AllJoinCategory.StructuralFoundationCategoryId;
+                    break;
             }
         }
 
@@ -85,8 +97,23 @@ namespace SonnyBIM
         {
             switch (JoinWithCategory)
             {
+                case AllJoinCategory.Beam:
+                    JoinWithCategoryId = AllJoinCategory.BeamCategoryId;
+                    break;
                 case AllJoinCategory.StructuralColumn:
                     JoinWithCategoryId = AllJoinCategory.StructuralColumnCategoryId;
+                    break;
+                case AllJoinCategory.StructuralWall:
+                    JoinWithCategoryId = AllJoinCategory.StructuralWallCategoryId;
+                    break;
+                case AllJoinCategory.StructuralFloor:
+                    JoinWithCategoryId = AllJoinCategory.StructuralFloorCategoryId;
+                    break;
+                case AllJoinCategory.StructuralFoundation:
+                    JoinWithCategoryId = AllJoinCategory.StructuralFoundationCategoryId;
+                    break;
+                case AllJoinCategory.AllCategory:
+                    JoinWithCategoryId = AllJoinCategory.AllCategoryId;
                     break;
             }
         }

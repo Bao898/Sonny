@@ -1,0 +1,219 @@
+﻿<Window x:Name="MainWindow" x:Class="SonnyBIM.FormworkAreaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        xmlns:sonnybim="clr-namespace:SonnyBIM"
+        d:DataContext="{d:DesignInstance Type=sonnybim:FormworkAreaViewModel}"
+        Title="{Binding TitleCaption}"
+        Height="740" Width="680"
+        MinHeight="560" MinWidth="560"
+        KeyDown="MainWindow_KeyDown"
+        WindowStartupLocation="CenterScreen"
+        Background="White"
+        ResizeMode="CanResize">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <materialDesign:BundledTheme BaseTheme="Light"
+                                             PrimaryColor="Brown"
+                                             SecondaryColor="LightBlue" />
+                <ResourceDictionary
+                    Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Light.xaml" />
+                <ResourceDictionary
+                    Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Button.xaml" />
+                <ResourceDictionary
+                    Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.ComboBox.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid x:Name="MainGrid">
+        <DockPanel Margin="12" LastChildFill="True">
+
+            <!-- Bottom: language + utility buttons + Calculate -->
+            <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,2">
+                <ComboBox DockPanel.Dock="Left"
+                          Width="145"
+                          MinHeight="30"
+                          VerticalAlignment="Center"
+                          Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                          materialDesign:HintAssist.Hint="Ngôn ngữ/Language:"
+                          materialDesign:HintAssist.IsFloating="True"
+                          ItemsSource="{Binding AllLanguage}"
+                          SelectedItem="{Binding SelectedLanguage}"
+                          DisplayMemberPath="Name" />
+
+                <StackPanel DockPanel.Dock="Right"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                    <Button MinWidth="105" Height="32" Margin="0,0,8,0"
+                            Content="{Binding TenShowAndHide}"
+                            Command="{Binding CommandShowAndHide}" />
+                    <Button MinWidth="115" Height="32" Margin="0,0,8,0"
+                            Content="{Binding TenSelectFormworkShape}"
+                            Command="{Binding CommandSelectFormworkShape}" />
+                    <Button MinWidth="115" Height="32"
+                            Content="{Binding CalculateCap}"
+                            Click="btnOk_Click" />
+                </StackPanel>
+            </DockPanel>
+
+            <!-- Fill: Scope + Modes + Setting Rules -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <!-- Calculate Scope -->
+                    <GroupBox Header="{Binding HeaderCalculateCap}" Margin="0,0,0,10">
+                        <StackPanel Margin="6">
+                            <ComboBox Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                                      materialDesign:HintAssist.Hint="{Binding ElementCategoryCap}"
+                                      materialDesign:HintAssist.IsFloating="True"
+                                      ItemsSource="{Binding AllFormworks}"
+                                      SelectedItem="{Binding SelectedFormwork}"
+                                      IsEnabled="{Binding IsEnabledSelectedFormwork}"
+                                      Margin="0,4,0,10" />
+
+                            <GroupBox Header="{Binding ScopeElementsCap}"
+                                      ToolTip="{Binding ScopeElementsTooltipCap}">
+                                <StackPanel Orientation="Horizontal" Margin="6">
+                                    <RadioButton Content="{Binding CurrentViewCap}"
+                                                 GroupName="ScopeExcute"
+                                                 IsChecked="{Binding IsCurrentViewScope}"
+                                                 Margin="0,0,20,0" />
+                                    <RadioButton Content="{Binding CurrentSelectionCap}"
+                                                 GroupName="ScopeExcute"
+                                                 IsChecked="{Binding IsCurrentSelectionScope}" />
+                                </StackPanel>
+                            </GroupBox>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <!-- Execution Modes -->
+                    <WrapPanel Margin="2,0,0,10">
+                        <CheckBox Content="{Binding TenCalculate}"
+                                  IsChecked="{Binding IsCalculate}"
+                                  ToolTip="{Binding ToolTipCalculate}"
+                                  Margin="0,4,18,4" />
+                        <CheckBox Content="{Binding TenTinhFWCauThang}"
+                                  IsChecked="{Binding IsTinhFwCauThang}"
+                                  Margin="0,4,18,4" />
+                        <CheckBox Content="{Binding TenCreateFWShape}"
+                                  IsChecked="{Binding IsCreateDirecShape}"
+                                  ToolTip="{Binding ToolTipCreateDirecShape}"
+                                  Margin="0,4,0,4" />
+                    </WrapPanel>
+
+                    <!-- Setting Rules (all 7 categories) -->
+                    <GroupBox Header="{Binding SettingCap}">
+                        <StackPanel Margin="6">
+
+                            <!-- Foundation -->
+                            <Expander Header="{Binding FormworkFoundationCap}" IsExpanded="False" Margin="0,2">
+                                <StackPanel Margin="16,4">
+                                    <CheckBox Content="{Binding FoundationMatNghiengPhiaTrenCap}"
+                                              IsChecked="{Binding FoundationMatNghiengPhiaTren}"
+                                              Margin="0,3" />
+                                </StackPanel>
+                            </Expander>
+
+                            <!-- Column -->
+                            <Expander Header="{Binding FormworkColumnCap}" IsExpanded="False" Margin="0,2">
+                                <StackPanel Margin="16,4">
+                                    <CheckBox Content="{Binding SubtractBeamCap}"
+                                              IsChecked="{Binding CotTruDam}"
+                                              Margin="0,3" />
+                                    <CheckBox Content="{Binding SubtractBeamWiderColumnCap}"
+                                              IsChecked="{Binding CotTruDamLonHonHoacBangCot}"
+                                              IsEnabled="{Binding CotTruDamLonHonCotEnable}"
+                                              Margin="0,3" />
+                                </StackPanel>
+                            </Expander>
+
+                            <!-- Wall -->
+                            <Expander Header="{Binding FormworkWallCap}" IsExpanded="False" Margin="0,2">
+                                <StackPanel Margin="16,4">
+                                    <CheckBox Content="{Binding CalculateBottomCap}"
+                                              IsChecked="{Binding VachCalBottomFaceOfHoles}"
+                                              ToolTip="{Binding CalculateTooltipBottomCap}"
+                                              Margin="0,3" />
+                                    <CheckBox Content="{Binding SubtractEndBeamCap}"
+                                              IsChecked="{Binding VachTruDauDam}"
+                                              Margin="0,3" />
+                                </StackPanel>
+                            </Expander>
+
+                            <!-- Beam -->
+                            <Expander Header="{Binding FormworkBeamCap}" IsExpanded="False" Margin="0,2">
+                                <StackPanel Margin="16,4">
+                                    <CheckBox Content="{Binding CalculateAreaBottomBeamCap}"
+                                              IsChecked="{Binding DamCongDayDam}"
+                                              ToolTip="{Binding CalculateAreaBottomBeamToolTipCap}"
+                                              Margin="0,3" />
+                                    <CheckBox Content="{Binding SubtractBeamIntersectCap}"
+                                              IsChecked="{Binding DamTruDamGiaoNhau}"
+                                              Margin="0,3" />
+                                </StackPanel>
+                            </Expander>
+
+                            <!-- Floor -->
+                            <Expander Header="{Binding FormworkFloorCap}" IsExpanded="True" Margin="0,2">
+                                <StackPanel Margin="16,4">
+                                    <CheckBox Content="{Binding CalculateAreaBottomFloorCap}"
+                                              IsChecked="{Binding FloorTinhDay}"
+                                              ToolTip="{Binding CalculateAreaBottomFloorToolTipCap}"
+                                              Margin="0,3" />
+                                    <CheckBox Content="{Binding FloorSubtractBottomWithFramingCap}"
+                                              IsChecked="{Binding FloorSubtractBottomWithFraming}"
+                                              IsEnabled="{Binding FloorSubtractBottomEnable}"
+                                              ToolTip="{Binding FloorSubtractBottomWithFramingToolTipCap}"
+                                              Margin="0,3" />
+                                    <CheckBox Content="{Binding FloorSubtractBottomWithFoundationCap}"
+                                              IsChecked="{Binding FloorSubtractBottomWithFoundation}"
+                                              IsEnabled="{Binding FloorSubtractBottomEnable}"
+                                              ToolTip="{Binding FloorSubtractBottomWithFoundationToolTipCap}"
+                                              Margin="0,3" />
+                                    <CheckBox Content="{Binding FloorSubtractBottomWithFloorCap}"
+                                              IsChecked="{Binding FloorSubtractBottomWithOther}"
+                                              IsEnabled="{Binding FloorSubtractBottomEnable}"
+                                              ToolTip="{Binding FloorSubtractBottomWithFloorToolTipCap}"
+                                              Margin="0,3" />
+                                </StackPanel>
+                            </Expander>
+
+                            <!-- Stair -->
+                            <Expander Header="{Binding FormworkStairCap}" IsExpanded="False" Margin="0,2">
+                                <StackPanel Margin="16,4">
+                                    <CheckBox Content="{Binding StairMatNghiengBanThangPhiaTrenCap}"
+                                              IsChecked="{Binding StairMatNghiengBanThangPhiaTren}"
+                                              Margin="0,3" />
+                                    <CheckBox Content="{Binding StairSubtractBottomWithFramingCap}"
+                                              IsChecked="{Binding StairSubtractBottomWithFraming}"
+                                              Margin="0,3" />
+                                    <CheckBox Content="{Binding StairSubtractBottomWithOtherCap}"
+                                              IsChecked="{Binding StairSubtractBottomWithOther}"
+                                              Margin="0,3" />
+                                </StackPanel>
+                            </Expander>
+
+                            <!-- Generic Model -->
+                            <Expander Header="{Binding FormworkGMCap}" IsExpanded="False" Margin="0,2">
+                                <StackPanel Margin="16,4">
+                                    <CheckBox Content="{Binding CalculateAreaBottomGMCap}"
+                                              IsChecked="{Binding CongDayGm}"
+                                              Margin="0,3" />
+                                </StackPanel>
+                            </Expander>
+
+                        </StackPanel>
+                    </GroupBox>
+
+                </StackPanel>
+            </ScrollViewer>
+
+        </DockPanel>
+    </Grid>
+</Window>

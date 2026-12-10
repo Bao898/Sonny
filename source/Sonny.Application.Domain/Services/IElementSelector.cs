@@ -10,4 +10,5 @@ public interface IElementSelector
     /// </summary>
     /// <param name="uniqueIds">Collection of unique IDs to select</param>
     void SelectElements(ICollection<string> uniqueIds) ;
+
 }
